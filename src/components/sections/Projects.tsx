@@ -21,7 +21,7 @@ export function Projects() {
             <p className="max-w-sm leading-relaxed text-mist">
               {pending
                 ? "Case studies are being prepared. Detailed project write-ups, screenshots and links will appear here shortly."
-                : "A selection of products and systems I've designed and built."}
+                : "Business applications built for manufacturing teams, from costing and quotations to the shop floor."}
             </p>
           </Reveal>
         </div>

@@ -50,7 +50,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         ry.set(0);
       }}
     >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[1.25rem] border border-white/10 bg-graphite">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] border border-white/10 bg-graphite">
         {project.image ? (
           <Image
             src={project.image}
@@ -72,10 +72,13 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 
       <div className="flex flex-1 flex-col pt-6">
         <div className="flex items-baseline justify-between gap-6">
+          <div>
+          {project.kicker && <p className="eyebrow mb-2 text-[0.62rem] text-ember">{project.kicker}</p>}
           <h3 className="text-2xl font-semibold tracking-[-0.035em] sm:text-[1.75rem]">
             <span className="mr-3 font-mono text-xs font-normal tracking-normal text-ember">{number}</span>
             {project.title}
           </h3>
+          </div>
           {project.year && <span className="font-mono text-xs text-mist">{project.year}</span>}
         </div>
         <p className="mt-3 max-w-xl leading-relaxed text-mist">{project.description}</p>
