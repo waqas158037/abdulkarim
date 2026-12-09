@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --color-ink: #070707;
+  --color-coal: #0e0e0f;
+  --color-graphite: #161617;
+  --color-steel: #232325;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-mist: #a1a1a6;
+  --color-bone: #f4f2ee;
+  --color-ember: #ff5b14;
+  --color-ember-soft: #ff8a4c;
+  --color-ember-deep: #c73d00;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: #000;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Utilities ---------- */
+@utility container-x {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@utility text-display {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+/* Fine film grain over the whole page; static so it costs nothing per frame. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Logo treatment ---------- */
+.logo-stage {
+  perspective: 900px;
+}
+.logo-body {
+  transform-style: preserve-3d;
+  animation: logo-sway 9s var(--ease-in-out-quart) infinite;
+}
+.logo-sheen {
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.85) 46%,
+    rgb(255 190 150 / 0.6) 50%,
+    transparent 64%
+  );
+  background-size: 250% 100%;
+  animation: logo-sheen 6s var(--ease-in-out-quart) infinite;
+  mix-blend-mode: overlay;
+  opacity: 0.9;
+}
+@keyframes logo-sway {
+  0%, 100% { transform: rotateY(-9deg) rotateX(5deg); }
+  50% { transform: rotateY(9deg) rotateX(-3deg); }
+}
+@keyframes logo-sheen {
+  0%, 35% { background-position: 150% 0; }
+  70%, 100% { background-position: -60% 0; }
+}
+
+/* ---------- Marquee ---------- */
+.marquee-track {
+  animation: marquee 60s linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Scroll indicator ---------- */
+.scroll-dot {
+  animation: scroll-dot 2.2s var(--ease-in-out-quart) infinite;
+}
+@keyframes scroll-dot {
+  0% { transform: translateY(-110%); }
+  60%, 100% { transform: translateY(260%); }
+}
+
+/* ---------- Static hero backdrop (shown before / instead of WebGL) ---------- */
+.hero-backdrop {
+  background:
+    radial-gradient(55% 55% at 76% 48%, rgb(255 91 20 / 0.18), transparent 70%),
+    radial-gradient(40% 40% at 12% 95%, rgb(255 91 20 / 0.06), transparent 70%);
+}
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+/* ---------- Orbit (skills) ---------- */
+.orbit-spin {
+  animation: orbit 80s linear infinite;
+}
+.orbit-spin-rev {
+  animation: orbit 80s linear infinite reverse;
+}
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .logo-body {
+    animation: none;
+    transform: none;
+  }
+}
